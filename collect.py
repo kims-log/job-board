@@ -56,6 +56,7 @@ def is_sales(j):
     return bool(SALES_RE.search(t) and not SALES_KEEP.search(t))
 
 
+TIMEOUT, TRIES = 20, 3  # 빠른 수집 때는 main()에서 줄임
 SAL_HIGH = 5000  # 만원
 
 
@@ -63,9 +64,9 @@ def get(url, params=None):
     if params:
         url += "?" + urllib.parse.urlencode(params, safe=",")
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
-    for attempt in range(3):
+    for attempt in range(TRIES):
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:  # 잠깐 끊겨도 다음 시도
             print("  요청 실패", attempt + 1, e, file=sys.stderr)
@@ -286,21 +287,38 @@ def main():
     if "--refilter" in sys.argv and RAW.exists():  # 다시 받지 않고 거르기만
         c = json.loads(RAW.read_text(encoding="utf-8"))
         return build(c["pos"], c["other"], set(c["high"]))
-    quick = "--quick" in sys.argv  # 빠른 수집: 검색어마다 첫 쪽만 받아 기존 목록에 합침 (3~5분)
+    quick = "--quick" in sys.argv  # 빠른 수집: 검색어마다 첫 쪽만 받아 기존 목록에 합침
+    global TIMEOUT, TRIES
+    if quick:
+        TIMEOUT, TRIES = 12, 2
     pp = (lambda n: 1) if quick else (lambda n: n)
+
+    def site_sa():
+        p, o, h = [], [], set()
+        for q in POS_QUERIES:
+            p += saramin(q, max_pages=pp(8)); h |= {j["id"] for j in saramin(q, {"sal_min": 17}, max_pages=pp(2))}
+        for q in OTHER_QUERIES:
+            o += saramin(q, max_pages=pp(4)); h |= {j["id"] for j in saramin(q, {"sal_min": 17}, max_pages=pp(2))}
+        print("사람인 끝", flush=True)
+        return p, o, h
+
+    def site_jk():
+        p = [j for q in POS_QUERIES for j in jobkorea(q, max_pages=pp(20))]
+        o = [j for q in OTHER_QUERIES for j in jobkorea(q, max_pages=pp(8))]
+        print("잡코리아 끝", flush=True)
+        return p, o, set()
+
+    def site_wk():
+        p = [j for q in POS_QUERIES for j in work24(q, max_pages=pp(4))]
+        o = [j for q in OTHER_QUERIES for j in work24(q, max_pages=pp(3))]
+        print("고용24 끝", flush=True)
+        return p, o, set()
+
+    from concurrent.futures import ThreadPoolExecutor
     pos_raw, other_raw, high = [], [], set()
-    for q in POS_QUERIES:
-        print("POS 검색:", q, flush=True)
-        pos_raw += saramin(q, max_pages=pp(8))
-        pos_raw += jobkorea(q, max_pages=pp(20))
-        pos_raw += work24(q, max_pages=pp(4))
-        high |= {j["id"] for j in saramin(q, {"sal_min": 17}, max_pages=pp(2))}
-    for q in OTHER_QUERIES:
-        print("기타 검색:", q, flush=True)
-        other_raw += saramin(q, max_pages=pp(4))
-        other_raw += jobkorea(q, max_pages=pp(8))
-        other_raw += work24(q, max_pages=pp(3))
-        high |= {j["id"] for j in saramin(q, {"sal_min": 17}, max_pages=pp(2))}
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        for p, o, h in ex.map(lambda f: f(), [site_sa, site_jk, site_wk]):
+            pos_raw += p; other_raw += o; high |= h
 
     from collections import Counter  # 사이트별 받은 건수 (해외 서버 차단 확인용)
     print("사이트별 원자료:", dict(Counter(j["src"].split("·")[0] for j in pos_raw + other_raw)), flush=True)
