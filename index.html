@@ -240,7 +240,8 @@ function stampView(){
  const t=upAt();if(!t)return;
  const m=Math.max(0,Math.round((Date.now()-t)/6e4));
  const rel=m<1?'방금':m<60?m+'분 전':Math.floor(m/60)+'시간 '+(m%60)+'분 전';
- $('#stamp').textContent=`업데이트: ${data.updated} (${rel}) · ${data.mode==='quick'?'빠른 수집':'전체 수집'}`;
+ const dn=(data.down||[]).join('·');
+ $('#stamp').textContent=`업데이트: ${data.updated} (${rel}) · ${data.mode==='quick'?'빠른 수집':'전체 수집'}${dn?` · ${dn} 접속 안 됨(이전 목록 유지)`:''}`;
 }
 function tick(){
  stampView();

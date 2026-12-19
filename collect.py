@@ -56,6 +56,16 @@ def is_sales(j):
     return bool(SALES_RE.search(t) and not SALES_KEEP.search(t))
 
 
+DOWN, FAILS = set(), {}  # 연달아 응답 없는 사이트는 이번 수집에서 건너뛰고 이전 목록 유지
+
+
+def site_fail(site):
+    FAILS[site] = FAILS.get(site, 0) + 1
+    if FAILS[site] >= 3 and site not in DOWN:
+        DOWN.add(site)
+        print(f"{site}: 응답이 없어 이번 수집에서 건너뜀 (이전 목록 유지)", flush=True)
+
+
 TIMEOUT, TRIES = 20, 3  # 빠른 수집 때는 main()에서 줄임
 SAL_HIGH = 5000  # 만원
 
@@ -85,12 +95,17 @@ SA_URL = "https://www.saramin.co.kr/zf_user/search/recruit"
 def saramin(query, extra=None, max_pages=8):
     out = []
     for page in range(1, max_pages + 1):
+        if "사람인" in DOWN:
+            break
         p = {"searchType": "search", "searchword": query, "loc_mcd": "101000,102000",
              "recruitPage": page, "recruitPageCount": 100, "recruitSort": "reg_dt"}
         if extra:
             p.update(extra)
         s = get(SA_URL, p)
         time.sleep(1)
+        if not s:
+            site_fail("사람인"); break
+        FAILS["사람인"] = 0  # 응답이 오면 연속 실패 수를 0으로
         blocks = s.split('class="item_recruit"')[1:]
         for b in blocks:
             m = re.search(r'value="(\d+)"', b)
@@ -133,10 +148,13 @@ JK_CAREER = {"1": "신입", "2": "경력", "3": "신입·경력", "4": "경력�
 def jobkorea(query, max_pages=20):
     out = []
     for page in range(1, max_pages + 1):
+        if "잡코리아" in DOWN:
+            break
         s = get(JK_URL, {"stext": query, "tabType": "recruit", "Page_No": page})
         time.sleep(1)
         if not s:
-            break
+            site_fail("잡코리아"); break
+        FAILS["잡코리아"] = 0  # 응답이 오면 연속 실패 수를 0으로
         big = s.replace('\\"', '"').replace("\\\\", "\\")
         k = big.find('"pageSize":20')
         if k < 0:
@@ -213,9 +231,14 @@ def _won(sal):
 def work24(query, max_pages=4):
     out = []
     for page in range(1, max_pages + 1):
+        if "고용24" in DOWN:
+            break
         s = get(W24_URL, {"srcKeyword": query, "region": W24_REGION, "resultCnt": 50,
                           "sortField": "DATE", "sortOrderBy": "DESC", "pageIndex": page, "currentPageNo": page})
         time.sleep(1)
+        if not s:
+            site_fail("고용24"); break
+        FAILS["고용24"] = 0  # 응답이 오면 연속 실패 수를 0으로
         rows = re.split(r'<tr id="list\d+">', s)[1:]
         for b in rows:
             a = re.search(r'href="(/wk/a/b/1500/empDetailAuthView\.do\?wantedAuthNo=([^&"]+)[^"]*)"[^>]*>(.*?)</a>', b, re.S)
@@ -344,6 +367,14 @@ def build(pos_raw, other_raw, high, merge=False):
         other.append(j)
     other = finalize(other, high)
 
+    if DOWN and not merge and OUT.exists():  # 응답 없던 사이트는 이전 목록의 공고를 그대로 둠
+        old = json.loads(OUT.read_text(encoding="utf-8"))
+        for key, new in (("pos", pos), ("other", other)):
+            ids = {j["id"] for j in new}
+            cut = (datetime.now(KST) - timedelta(days=30)).strftime("%Y-%m-%d")  # 30일 넘은 공고는 버림
+            new += [j for j in old.get(key, []) if j["src"].split("·")[0] in DOWN and j["id"] not in ids
+                    and j.get("posted", "") >= cut]
+            new.sort(key=lambda x: x.get("posted", ""), reverse=True)
     if merge and OUT.exists():  # 빠른 수집: 새로 받은 것 + 기존 목록(겹치지 않는 것)
         old = json.loads(OUT.read_text(encoding="utf-8"))
         for key, new in (("pos", pos), ("other", other)):
@@ -353,6 +384,7 @@ def build(pos_raw, other_raw, high, merge=False):
     data = {
         "updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
         "mode": "quick" if merge else "full",
+        "down": sorted(DOWN),
         "regions": REGIONS,
         "sources": ["사람인", "잡코리아", "고용24"],
         "pos": pos, "other": other,
