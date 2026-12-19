@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20 03:25",
+"updated": "2026-12-20 07:10",
 "mode": "full",
 "down": [
 "잡코리아"
@@ -2748,26 +2748,6 @@
 },
 {
 "src": "고용24·원티드",
-"id": "wk402720",
-"title": "서비스 기획",
-"company": "비티소프트",
-"loc": "서울 구로구",
-"career": "경력",
-"edu": "학력무관",
-"type": "",
-"sector": "",
-"posted": "2026-12-11",
-"deadline": "~ 01/07",
-"salary": "",
-"salMin": null,
-"salMax": null,
-"url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=402720&infoTypeCd=CWT&infoTypeGroup=tb_workinfogubun",
-"cat": "기획",
-"it": false,
-"high": false
-},
-{
-"src": "고용24·원티드",
 "id": "wk402718",
 "title": "UXUI 기획",
 "company": "비티소프트",
@@ -2782,6 +2762,26 @@
 "salMin": null,
 "salMax": null,
 "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=402718&infoTypeCd=CWT&infoTypeGroup=tb_workinfogubun",
+"cat": "기획",
+"it": false,
+"high": false
+},
+{
+"src": "고용24·원티드",
+"id": "wk402720",
+"title": "서비스 기획",
+"company": "비티소프트",
+"loc": "서울 구로구",
+"career": "경력",
+"edu": "학력무관",
+"type": "",
+"sector": "",
+"posted": "2026-12-11",
+"deadline": "~ 01/07",
+"salary": "",
+"salMin": null,
+"salMax": null,
+"url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=402720&infoTypeCd=CWT&infoTypeGroup=tb_workinfogubun",
 "cat": "기획",
 "it": false,
 "high": false
