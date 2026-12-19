@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포스·기술지원 구인 모음</title>
+<meta name="claude:search" content="수도권 남서부 몇 개 시·구의 포스(POS) 관련 구인 공고와, 포스 경력과 비슷한 기술지원·상담·기획 공고를 사람인·잡코리아·고용24에서 모아 보여 주는 목록 페이지입니다. 탭으로 포스 관련, 비슷한 일(갈래별), 연봉 5천만 원 이상, 관심 표시한 공고를 나눠 보고 지역·경력·검색어로 거를 수 있습니다. 채용 공고 모음판, 잡 보드와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#e8ebf5);--mut:light-dark(#5a6070,#9aa3ba);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d9def0,#262e48);--co:#1240e0;--acc:light-dark(#c2410c,#ff8a4c);--hi:light-dark(#fff4e6,#2b1d10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--co);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding:28px 0 20px}
+h1{font:700 clamp(28px,5vw,44px)/1.05 "Space Grotesk","Noto Sans KR",sans-serif;margin:0 0 8px}
+.sub{margin:0;opacity:.88;font-size:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 14px;min-width:92px}
+.stat b{display:block;font:700 28px/1.1 "Space Grotesk",sans-serif}
+.stat span{font-size:13px;opacity:.85}
+nav.tabs{display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{flex:none;background:transparent;color:#fff;border:0;border-radius:10px 10px 0 0;padding:12px 18px;font:500 16px "Noto Sans KR",sans-serif;cursor:pointer;min-height:44px;opacity:.8}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1;font-weight:700}
+nav.tabs button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{background:var(--zone);border-bottom:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;font:14px "Noto Sans KR",sans-serif;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.hichip{border-color:var(--acc)}.hichip[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.favbtn{margin-top:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer;min-height:36px}
+.favbtn[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.gone{font-size:13px;color:var(--acc)}
+#favnote{font-size:14px;color:var(--mut);padding:0 0 12px}
+.grp{font:700 20px/1.3 "Noto Sans KR",sans-serif;margin:18px 0 2px;display:flex;gap:10px;align-items:baseline}.grp:first-child{margin-top:0}.grp span{font-size:14px;font-weight:400;color:var(--mut)}
+input[type=search],select{font:16px "Noto Sans KR",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:44px}
+input[type=search]{flex:1 1 220px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;min-height:44px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);padding:0 0 12px}
+main{padding:18px 0 40px}
+.list{display:grid;gap:10px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.job.high{background:var(--hi);border-color:var(--acc)}
+.job h3{margin:0;font-size:17px;line-height:1.35}
+.job h3 a{text-decoration:none}.job h3 a:hover{text-decoration:underline}
+.co{font-weight:500}
+.info{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mut)}
+.right{text-align:end;font-size:14px;color:var(--mut);white-space:nowrap}
+.sal{font-weight:700;color:var(--ink)}
+.job.high .sal{color:var(--acc)}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;background:var(--zone);color:var(--ink);margin-inline-end:4px;vertical-align:2px}
+.tag.new{background:var(--co);color:#fff}.tag.hot{background:var(--acc);color:#fff}
+.sec{font-size:13px;color:var(--mut);grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.note{background:var(--zone);border-radius:12px;padding:16px 18px;margin-top:28px;font-size:15px}
+.note h2{font-size:18px;margin:0 0 8px}
+.note ul{margin:0;padding-inline-start:20px}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}.right{text-align:start;white-space:normal}
+.top{padding:18px 0 12px}h1{font-size:26px;margin-bottom:6px}.sub{font-size:13px}
+.stats{width:100%;flex-wrap:nowrap;gap:6px}.stat{min-width:0;flex:1;padding:6px 10px}.stat b{font-size:22px}.stat span{font-size:12px;white-space:nowrap}
+nav.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible;padding-bottom:12px}
+nav.tabs button{border-radius:10px;background:rgba(255,255,255,.14);padding:10px 6px;font-size:15px;opacity:1}
+.long{display:none}
+input[type=search]{flex-basis:100%}.ctl select{flex:1 1 40%}.btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>포스·기술지원 구인 모음</h1>
+    <p class="sub">금천구 · 구로구 · 화성시 · 수원시 · 용인시 · 오산시 / 경력무관·경력 공고 / 사람인·잡코리아·고용24(원티드 등 포함)</p>
+   </div>
+   <div class="stats" id="stats"></div>
+  </div>
+  <nav class="tabs" role="tablist">
+   <button role="tab" id="t-pos" data-tab="pos" aria-selected="true">포스 관련</button>
+   <button role="tab" id="t-other" data-tab="other" aria-selected="false">비슷한 일<span class="long"> (기술지원·상담·기획)</span></button>
+   <button role="tab" id="t-high" data-tab="high" aria-selected="false">연봉 5천만원↑</button>
+   <button role="tab" id="t-fav" data-tab="fav" aria-selected="false">관심 공고 <span id="favn"></span></button>
+  </nav>
+ </div>
+</header>
+<div class="bar">
+ <div class="wrap">
+  <div class="ctl">
+   <div class="chips" id="regions"></div>
+  </div>
+  <div class="ctl" id="catrow" style="padding-top:0" hidden>
+   <div class="chips" id="cats"></div>
+   <button class="chip" id="itonly" aria-pressed="false">IT·솔루션 관련만</button>
+   <button class="chip hichip" id="hionly" aria-pressed="false">연봉 5천만원↑만</button>
+  </div>
+  <div class="ctl" style="padding-top:0">
+   <input type="search" id="q" placeholder="회사·제목·직무 검색" aria-label="검색">
+   <select id="career" aria-label="경력">
+    <option value="">경력 전체</option><option value="무관">경력무관</option><option value="경력">경력직</option>
+   </select>
+   <select id="src" aria-label="출처">
+    <option value="">사이트 전체</option><option>사람인</option><option>잡코리아</option><option>고용24</option>
+   </select>
+   <select id="sort" aria-label="정렬">
+    <option value="posted">최신 등록순</option><option value="sal">연봉 높은순</option><option value="deadline">마감 임박순</option>
+   </select>
+   <button class="btn" id="reload">새로고침</button>
+  </div>
+  <div id="favnote" hidden></div>
+  <div class="meta"><span id="upd">불러오는 중…</span><span id="next"></span><span id="count"></span></div>
+ </div>
+</div>
+<main class="wrap">
+ <div class="list" id="list"><div class="empty">불러오는 중…</div></div>
+ <div class="note">
+  <h2>보는 법</h2>
+  <ul>
+   <li>주황색 카드는 연봉 5,000만원 이상입니다. 각 탭의 [연봉 5천만원↑만] 버튼으로 그것만 볼 수 있고, "연봉 5천만원↑" 탭은 포스 관련과 비슷한 일로 나눠 보여 줍니다. 기준은 사람인 연봉 필터와 잡코리아·고용24에 적힌 연봉입니다(고용24 월급은 12개월로 환산). 연봉이 비어 있으면 "회사 내규·면접 후 결정" 공고입니다.</li>
+   <li>"비슷한 일" 탭은 포스에서 하셨던 기술지원·상담·프로그램 기획과 비슷한 일을 세 갈래로 나눴습니다. "IT·솔루션 관련만"을 누르면 장비·프로그램·결제·네트워크 쪽 공고만 남습니다.</li>
+   <li>영업·판매 공고는 뺐습니다(제목에 영업이 있어도 설치·유지보수·기술지원 일이면 남김). 신입 전용 공고도 뺐고, 경력무관·경력 공고만 모았습니다. 나이 제한은 법으로 공고에 적지 못해 대부분 표시되지 않습니다.</li>
+   <li>"관심 공고" 탭은 페이지 주인이 [관심]을 눌러 고른 공고 모음이며, 링크로 들어온 모든 사람이 같은 목록을 봅니다(다른 사람 화면에는 1~2분 뒤 반영). 원래 공고가 목록에서 내려가도 관심 공고에는 남습니다.</li>
+   <li>공고는 1시간마다 자동으로 다시 수집합니다. 페이지를 열어 두면 1시간마다 스스로 다시 불러옵니다. 페이지 주인이 [지금 새로 수집]을 누르면 그 자리에서 최신 공고를 받아 3~5분 안에 반영합니다.</li>
+   <li>공고 내용은 각 사이트 원문이 기준입니다. 제목을 누르면 원문으로 갑니다.</li>
+  </ul>
+ </div>
+ <details class="note" id="admin">
+  <summary><b>관리 설정 (페이지 주인용)</b></summary>
+  <p id="tokstate"></p>
+  <p>[지금 새로 수집]과 [관심] 버튼은 깃허브 "관리 열쇠(토큰)"가 저장된 기기에서만 쓸 수 있습니다. 휴대폰·PC마다 한 번씩 넣어 두면 됩니다. 열쇠는 이 기기 브라우저에만 저장되고 깃허브에만 쓰입니다.</p>
+  <div class="ctl"><input type="password" id="tokin" placeholder="github_pat_로 시작하는 관리 열쇠" aria-label="관리 열쇠" autocomplete="off"><button class="btn" id="toksave">저장</button><button class="chip" id="tokclear" hidden>이 기기에서 지우기</button></div>
+ </details>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const REG=['금천구','구로구','화성시','수원시','용인시','오산시'];
+let favs=new Map(),data=null,tab='pos',regs=new Set(),cat='',itOnly=false,hiOnly=false;
+const CATS=['기술지원','상담·CS','기획'];
+let st={};try{st=JSON.parse(localStorage.getItem('jobs-ui')||'{}')}catch(e){}
+if(Array.isArray(st.regs))regs=new Set(st.regs);if(CATS.includes(st.cat))cat=st.cat;itOnly=!!st.itOnly;hiOnly=!!st.hiOnly;
+const save=()=>{try{localStorage.setItem('jobs-ui',JSON.stringify({regs:[...regs],cat,itOnly,hiOnly,career:$('#career').value,src:$('#src').value,sort:$('#sort').value}))}catch(e){}};
+['career','src','sort'].forEach(k=>{if(st[k]!=null)$('#'+k).value=st[k]});
+
+function chips(){
+ $('#catrow').hidden=tab==='high'||tab==='fav';
+ $('#favn').textContent=favs.size||'';
+ $('#cats').hidden=$('#itonly').hidden=tab!=='other';
+ $('#itonly').setAttribute('aria-pressed',itOnly);
+ $('#hionly').setAttribute('aria-pressed',hiOnly);
+ $('#hionly').textContent=`연봉 5천만원↑만 ${data?data[tab==='other'?'other':'pos'].filter(j=>j.high).length:''}`;
+ const n=c=>data?data.other.filter(j=>!c||j.cat===c).length:'';
+ $('#cats').innerHTML=[['','전체'],...CATS.map(c=>[c,c])].map(([v,l])=>`<button class="chip" data-c="${v}" aria-pressed="${cat===v}">${l} ${n(v)}</button>`).join('');
+ $('#regions').innerHTML=`<button class="chip" data-r="" aria-pressed="${regs.size===0}">전체 지역</button>`+REG.map(r=>`<button class="chip" data-r="${r}" aria-pressed="${regs.has(r)}">${r}</button>`).join('');
+}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const isNew=p=>{if(!p)return false;const d=(new Date(today())-new Date(p))/864e5;return d<=2};
+const salVal=j=>j.salMax||j.salMin||(j.high?5000:0);
+const dlKey=j=>{const m=/(\d{2})\/(\d{2})/.exec(j.deadline||'');return m?m[1]+m[2]:'9999'};
+
+function rows(){
+ if(tab==='fav'){let a=[...favs.values()];const live=new Set(data?[...data.pos,...data.other].map(j=>j.id):[]);a=a.map(j=>({...j,gone:data&&!live.has(j.id)}));return a.sort((x,y)=>(y.savedAt||'').localeCompare(x.savedAt||''))}
+ if(!data)return [];
+ let a=tab==='high'?[...data.pos.map(j=>({...j,grp:'포스 관련'})),...data.other.filter(j=>!data.pos.some(p=>p.id===j.id)).map(j=>({...j,grp:'비슷한 일 (기술지원·상담·기획)'}))].filter(j=>j.high):data[tab];
+ const q=$('#q').value.trim().toLowerCase(),c=$('#career').value,s=$('#src').value;
+ a=a.filter(j=>{
+  if(regs.size&&![...regs].some(r=>(j.loc||'').includes(r.slice(0,2))))return false;
+  if(c==='무관'&&!(j.career||'').includes('무관'))return false;
+  if(c==='경력'&&!/경력(?!무관)/.test(j.career||''))return false;
+  if(s&&!(j.src||'').startsWith(s))return false;
+  if(tab==='other'&&cat&&j.cat!==cat)return false;
+  if(tab==='other'&&itOnly&&!j.it)return false;
+  if(tab!=='high'&&hiOnly&&!j.high)return false;
+  if(q&&!(j.title+' '+j.company+' '+(j.sector||'')+' '+(j.keywords||'')).toLowerCase().includes(q))return false;
+  return true});
+ const so=$('#sort').value;
+ a=[...a].sort(so==='sal'?(x,y)=>salVal(y)-salVal(x):so==='deadline'?(x,y)=>dlKey(x).localeCompare(dlKey(y)):(x,y)=>(y.posted||'').localeCompare(x.posted||''));
+ return a;
+}
+function render(){
+ document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+ chips();
+ const a=rows();
+ $('#count').textContent=data?`표시 ${a.length}건`:'';
+ const card=j=>`<article class="job${j.high?' high':''}">
+  <div>
+   <h3>${j.cat?`<span class="tag">${esc(j.cat)}</span>`:''}${isNew(j.posted)?'<span class="tag new">NEW</span>':''}${j.high?'<span class="tag hot">5천↑</span>':''}<a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3>
+   <div class="info"><span class="co">${esc(j.company)}</span><span>${esc(j.loc)}</span><span>${esc(j.career)}</span>${j.type?`<span>${esc(j.type)}</span>`:''}</div>
+  </div>
+  <div class="right"><div class="sal">${esc(j.salary||'연봉 협의')}</div><div>${esc(j.deadline)} · ${esc(j.src)}</div><div>등록 ${esc(j.posted)}</div>${j.gone?'<div class="gone">목록에서 내려감 (마감됐을 수 있음)</div>':''}${canFav?`<button class="favbtn" data-id="${esc(j.id)}" aria-pressed="${favs.has(j.id)}">${favs.has(j.id)?'관심 ✓':'관심'}</button>`:favs.has(j.id)?'<span class="tag new">관심</span>':''}</div>
+  ${j.sector?`<div class="sec">${esc(j.sector)}</div>`:''}
+ </article>`;
+ let h='';
+ if(tab==='high'){for(const g of ['포스 관련','비슷한 일 (기술지원·상담·기획)']){const b=a.filter(j=>j.grp===g);h+=`<h2 class="grp">${g}<span>${b.length}건</span></h2>`+(b.length?b.map(card).join(''):'<div class="empty">지금은 없습니다.</div>')}}
+ else h=a.map(card).join('');
+ $('#list').innerHTML=a.length||tab==='high'?h:`<div class="empty">${tab==='fav'?'아직 관심 공고가 없습니다.':data?'조건에 맞는 공고가 없습니다.':'불러오는 중…'}</div>`;
+}
+function stats(){
+ const all=[...data.pos,...data.other];
+ const it=[['포스 관련',data.pos.length],['비슷한 일',data.other.length],['5천만원↑',all.filter(j=>j.high).length]];
+ $('#stats').innerHTML=it.map(([l,n])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+ $('#upd').textContent='마지막 수집: '+data.updated;
+}
+function route(){const h=location.hash.slice(1);tab=['pos','other','high','fav'].includes(h)?h:'pos';render()}
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.tab});
+$('#regions').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const r=b.dataset.r;if(!r)regs.clear();else regs.has(r)?regs.delete(r):regs.add(r);save();render()});
+['q','career','src','sort'].forEach(id=>$('#'+id).addEventListener('input',()=>{save();render()}));
+$('#reload').addEventListener('click',refresh);
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;save();render()});
+$('#itonly').addEventListener('click',()=>{itOnly=!itOnly;save();render()});
+$('#hionly').addEventListener('click',()=>{hiOnly=!hiOnly;save();render()});
+addEventListener('hashchange',route);
+// ── 깃허브 연결: 관리 열쇠(토큰)가 있는 기기에서만 [지금 새로 수집]·[관심] 가능 ──
+const REPO='kims-log/job-board',API='https://api.github.com/repos/'+REPO;
+let tok='';try{tok=localStorage.getItem('jb-token')||''}catch(e){}
+let canFav=!!tok;
+const gh=(path,opt={})=>fetch(API+path,{...opt,cache:'no-store',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+tok,...(opt.body?{'Content-Type':'application/json'}:{})}});
+const status=t=>{$('#favnote').hidden=!t;$('#favnote').textContent=t||''};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const btnLabel=()=>{$('#reload').textContent=tok?'지금 새로 수집':'새로고침'};
+let lastLoad=0,busy=false;
+async function load(){
+ try{
+  const r=await fetch('jobs.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
+  data=await r.json();stats();lastLoad=Date.now();
+ }catch(e){$('#upd').textContent='목록을 불러오지 못했습니다. 잠시 뒤 새로고침을 눌러 주세요.'}
+ tick();render();
+}
+function tick(){
+ if(!lastLoad)return;
+ const m=Math.max(0,Math.round((lastLoad+36e5-Date.now())/6e4));
+ $('#next').textContent=`다음 자동 새로고침 ${m}분 뒤`;
+ if(m===0)load();
+}
+async function refresh(){
+ if(busy)return;
+ const b=$('#reload');
+ if(!tok){b.disabled=true;b.textContent='불러오는 중…';await load();loadFavs();b.disabled=false;btnLabel();return}
+ busy=true;b.disabled=true;
+ const before=data&&data.updated,t0=Date.now();
+ try{
+  const r=await gh('/actions/workflows/collect.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs:{mode:'quick'}})});
+  if([401,403,404].includes(r.status))throw new Error('key');
+  if(!r.ok)throw new Error('start');
+  status('사이트에서 최신 공고를 받고 있습니다. 보통 3~5분 걸리고, 이 창을 닫아도 수집은 계속됩니다.');
+  let done=false;
+  for(let i=0;i<60&&!done;i++){
+   for(let k=0;k<15;k++){const s=Math.round((Date.now()-t0)/1000);b.textContent=`새로 수집 중… ${Math.floor(s/60)}분 ${String(s%60).padStart(2,'0')}초`;await sleep(1000)}
+   try{const j=await (await fetch('jobs.json?t='+Date.now(),{cache:'no-store'})).json();
+    if(j.updated!==before){data=j;stats();lastLoad=Date.now();render();status('최신 공고로 바뀌었습니다 ('+j.updated+').');setTimeout(()=>status(''),10000);done=true}}catch(e){}
+  }
+  if(!done)status('수집이 늦어지고 있습니다. 조금 뒤 다시 새로고침해 주세요.');
+ }catch(e){status(e.message==='key'?'관리 열쇠가 맞지 않습니다. 맨 아래 [관리 설정]에서 다시 넣어 주세요.':'수집을 시작하지 못했습니다. 잠시 뒤 다시 눌러 주세요.')}
+ busy=false;b.disabled=false;btnLabel();tick();
+}
+// ── 관심 공고: 깃허브 저장소의 favs.json 하나를 모두가 같이 봄 ──
+const KEEP=['id','src','title','company','loc','career','type','sector','posted','deadline','salary','salMin','salMax','high','cat','url'];
+const pick=j=>{const o={};for(const k of KEEP)if(j[k]!=null)o[k]=j[k];return o};
+const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const b64e=t=>{let x='';for(const c of new TextEncoder().encode(t))x+=String.fromCharCode(c);return btoa(x)};
+const setFavs=a=>{favs=new Map((Array.isArray(a)?a:[]).filter(j=>j&&j.id).map(j=>[j.id,j]));render()};
+let favSha='',saving=Promise.resolve();
+async function loadFavs(){
+ try{
+  if(tok){const r=await gh('/contents/favs.json?ref=main');if(r.ok){const j=await r.json();favSha=j.sha;return setFavs(JSON.parse(b64d(j.content)))}}
+  const r=await fetch('favs.json?t='+Date.now(),{cache:'no-store'});if(r.ok)setFavs(await r.json());
+ }catch(e){}
+}
+async function saveFavs(msg){
+ for(let k=0;k<3;k++){
+  try{
+   const g=await gh('/contents/favs.json?ref=main');if(g.ok)favSha=(await g.json()).sha;
+   const arr=[...favs.values()].sort((x,y)=>(y.savedAt||'').localeCompare(x.savedAt||''));
+   const r=await gh('/contents/favs.json',{method:'PUT',body:JSON.stringify({message:msg.slice(0,90),content:b64e(JSON.stringify(arr)),sha:favSha||undefined,branch:'main'})});
+   if(r.ok){favSha=(await r.json()).content.sha;return}
+   if(r.status===401||r.status===403){status('관리 열쇠가 맞지 않아 관심 공고를 저장하지 못했습니다.');return}
+  }catch(e){}
+  await sleep(1500);
+ }
+ status('관심 공고를 저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
+}
+function toggleFav(id){
+ if(!tok)return;
+ const all=data?[...data.pos,...data.other]:[];
+ const j=all.find(x=>x.id===id)||favs.get(id);if(!j)return;
+ const on=!favs.has(id);
+ if(on)favs.set(id,{...pick(j),savedAt:new Date().toISOString()});else favs.delete(id);
+ render();
+ const msg=(on?'관심 추가: ':'관심 해제: ')+j.title;
+ saving=saving.then(()=>saveFavs(msg));
+}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.favbtn');if(b)toggleFav(b.dataset.id)});
+// ── 관리 설정 ──
+function adminView(){$('#tokstate').textContent=tok?'이 기기에 관리 열쇠가 저장되어 있습니다. [지금 새로 수집]과 [관심] 버튼을 쓸 수 있습니다.':'관리 열쇠가 없습니다. 목록 보기만 됩니다.';$('#tokclear').hidden=!tok}
+$('#toksave').addEventListener('click',async()=>{
+ const v=$('#tokin').value.trim();if(!v)return;
+ $('#tokstate').textContent='확인 중…';
+ try{const r=await fetch(API,{headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+v}});const j=await r.json();
+  if(!r.ok||!(j.permissions&&j.permissions.push)){$('#tokstate').textContent='이 열쇠로는 저장소를 고칠 수 없습니다. 만들 때 권한(Contents·Actions 읽기/쓰기)을 확인해 주세요.';return}
+ }catch(e){$('#tokstate').textContent='확인하지 못했습니다. 인터넷 연결을 확인해 주세요.';return}
+ tok=v;canFav=true;try{localStorage.setItem('jb-token',v)}catch(e){}
+ $('#tokin').value='';adminView();btnLabel();loadFavs();
+});
+$('#tokclear').addEventListener('click',()=>{tok='';canFav=false;try{localStorage.removeItem('jb-token')}catch(e){};adminView();btnLabel();render()});
+adminView();btnLabel();
+setInterval(tick,60000);
+route();load();loadFavs();
+}
+</script>
+</body>
+</html>

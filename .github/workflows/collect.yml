@@ -1,0 +1,49 @@
+# 공고 수집: 매시 정각쯤 전체 수집, 페이지의 [지금 새로 수집] 버튼은 빠른 수집(quick)
+name: collect
+on:
+  schedule:
+    - cron: '7 * * * *'   # 매시 7분 (UTC 기준이지만 매시간이라 상관없음)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full(전체) 또는 quick(빠른)'
+        required: false
+        default: 'full'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 공고 수집
+        env:
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          if [ "$MODE" = "quick" ]; then python -I collect.py --quick; else python -I collect.py; fi
+      - name: 목록 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jobs.json
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "공고 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - id: deploy
+        uses: actions/deploy-pages@v4
