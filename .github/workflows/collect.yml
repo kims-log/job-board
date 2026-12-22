@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 55
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,5 +45,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+      # 게시: 깃허브 일시 오류에 대비해 실패하면 30초, 60초 뒤 다시 시도 (세 번 모두 실패해야 실패 처리)
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: 30초 기다리기
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2
+        name: 게시 다시 시도 (2번째)
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: 60초 기다리기
+        if: steps.deploy2.outcome == 'failure'
+        run: sleep 60
+      - id: deploy3
+        name: 게시 다시 시도 (3번째)
+        if: steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v4
