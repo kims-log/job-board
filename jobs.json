@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-24 02:20",
+"updated": "2026-12-24 07:57",
 "mode": "full",
 "down": [],
 "regions": [
@@ -4843,6 +4843,27 @@
 "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55722264&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
 "cat": "상담·CS",
 "it": false,
+"high": false
+},
+{
+"src": "잡코리아",
+"id": "jk50455759",
+"title": "프린터 설치·교육·기술지원 담당자 채용 (정규직)",
+"company": "㈜에코프린",
+"loc": "경기 화성시",
+"career": "경력무관",
+"edu": "",
+"type": "",
+"sector": "기계·기계설비, IT·기술영업, 설치·수리기사, 정비기사",
+"keywords": "기술지원, 기술지원",
+"posted": "2026-11-30",
+"deadline": "~ 12/30",
+"salary": "연봉 4,000만원",
+"salMin": 4000,
+"salMax": 4000,
+"url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50455759",
+"cat": "기술지원",
+"it": true,
 "high": false
 },
 {
