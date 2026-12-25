@@ -231,9 +231,25 @@ async function load(){
  try{
   const r=await fetch('jobs.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error(r.status);
-  data=await r.json();stats();lastLoad=Date.now();
+  data=await withJk(await r.json());stats();lastLoad=Date.now();
  }catch(e){$('#upd').textContent='목록을 불러오지 못했습니다. 잠시 뒤 새로고침을 눌러 주세요.'}
  tick();render();
+}
+// 잡코리아 보조 수집(국내 PC, jk_local.json)이 더 최신이면 잡코리아 공고만 그것으로 바꿈
+async function withJk(d){
+ try{
+  const r=await fetch('jk_local.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return d;
+  const k=await r.json(),down=(d.down||[]).includes('잡코리아');
+  const mainAt=d.jk_updated??(down||d.mode==='quick'?'':d.updated);
+  if(!k.updated||k.updated<=mainAt)return d;
+  const isJk=j=>j.src.startsWith('잡코리아');
+  const W=/[^\p{L}\p{N}_]/gu,key=j=>j.company.replace(/\(주\)|㈜|주식회사|\(유\)|유한회사/g,'').replace(W,'')+'|'+j.title.replace(W,'').slice(0,20);
+  const rest={pos:d.pos.filter(j=>!isJk(j)),other:d.other.filter(j=>!isJk(j))};
+  const seen=new Set([...rest.pos,...rest.other].map(key));
+  for(const g of ['pos','other'])d[g]=[...rest[g],...k[g].filter(j=>!seen.has(key(j)))].sort((a,b)=>(b.posted||'').localeCompare(a.posted||''));
+  d.jkLocal=k.updated;d.down=(d.down||[]).filter(x=>x!=='잡코리아');
+ }catch(e){}
+ return d;
 }
 const upAt=()=>data&&data.updated?new Date(data.updated.replace(' ','T')+':00+09:00'):null;
 function stampView(){
@@ -241,7 +257,7 @@ function stampView(){
  const m=Math.max(0,Math.round((Date.now()-t)/6e4));
  const rel=m<1?'방금':m<60?m+'분 전':Math.floor(m/60)+'시간 '+(m%60)+'분 전';
  const dn=(data.down||[]).join('·');
- $('#stamp').textContent=`업데이트: ${data.updated} (${rel}) · ${data.mode==='quick'?'빠른 수집':'전체 수집'}${dn?` · ${dn} 접속 안 됨(이전 목록 유지)`:''}`;
+ $('#stamp').textContent=`업데이트: ${data.updated} (${rel}) · ${data.mode==='quick'?'빠른 수집':'전체 수집'}${dn?` · ${dn} 접속 안 됨(이전 목록 유지)`:''}${data.jkLocal?` · 잡코리아는 ${data.jkLocal} 보조 수집`:''}`;
 }
 function tick(){
  stampView();
@@ -265,7 +281,7 @@ async function refresh(){
   for(let i=0;i<60&&!done;i++){
    for(let k=0;k<15;k++){const s=Math.round((Date.now()-t0)/1000);b.textContent=`새로 수집 중… ${Math.floor(s/60)}분 ${String(s%60).padStart(2,'0')}초`;await sleep(1000)}
    try{const j=await (await fetch('jobs.json?t='+Date.now(),{cache:'no-store'})).json();
-    if(j.updated!==before){data=j;stats();lastLoad=Date.now();render();status('최신 공고로 바뀌었습니다. 업데이트 시각: '+j.updated);$('#stamp').classList.add('flash');setTimeout(()=>$('#stamp').classList.remove('flash'),10000);setTimeout(()=>status(''),10000);done=true}}catch(e){}
+    if(j.updated!==before){data=await withJk(j);stats();lastLoad=Date.now();render();status('최신 공고로 바뀌었습니다. 업데이트 시각: '+j.updated);$('#stamp').classList.add('flash');setTimeout(()=>$('#stamp').classList.remove('flash'),10000);setTimeout(()=>status(''),10000);done=true}}catch(e){}
   }
   if(!done)status('수집이 늦어지고 있습니다. 조금 뒤 다시 새로고침해 주세요.');
  }catch(e){status(e.message==='key'?'관리 열쇠가 맞지 않습니다. 맨 아래 [관리 설정]에서 다시 넣어 주세요.':'수집을 시작하지 못했습니다. 잠시 뒤 다시 눌러 주세요.')}

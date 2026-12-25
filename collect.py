@@ -56,6 +56,7 @@ def is_sales(j):
     return bool(SALES_RE.search(t) and not SALES_KEEP.search(t))
 
 
+JK_ERRORS = []  # 잡코리아 요청 실패·해석 실패 기록 (보조 수집에서 사용)
 DOWN, FAILS = set(), {}  # 연달아 응답 없는 사이트는 이번 수집에서 건너뛰고 이전 목록 유지
 
 
@@ -153,7 +154,7 @@ def jobkorea(query, max_pages=20):
         s = get(JK_URL, {"stext": query, "tabType": "recruit", "Page_No": page})
         time.sleep(1)
         if not s:
-            site_fail("잡코리아"); break
+            JK_ERRORS.append(query); site_fail("잡코리아"); break
         FAILS["잡코리아"] = 0  # 응답이 오면 연속 실패 수를 0으로
         big = s.replace('\\"', '"').replace("\\\\", "\\")
         k = big.find('"pageSize":20')
@@ -310,6 +311,8 @@ def main():
     if "--refilter" in sys.argv and RAW.exists():  # 다시 받지 않고 거르기만
         c = json.loads(RAW.read_text(encoding="utf-8"))
         return build(c["pos"], c["other"], set(c["high"]))
+    if "--only-jk" in sys.argv:
+        return only_jobkorea()
     quick = "--quick" in sys.argv  # 빠른 수집: 검색어마다 첫 쪽만 받아 기존 목록에 합침
     global TIMEOUT, TRIES
     if quick:
@@ -350,7 +353,22 @@ def main():
     build(pos_raw, other_raw, high, merge=quick)
 
 
-def build(pos_raw, other_raw, high, merge=False):
+def only_jobkorea():
+    """보조 수집(국내 PC용): 잡코리아만 받아 jk_local.json 에 저장. 한 번이라도 실패하면 저장하지 않음."""
+    pos = [j for q in POS_QUERIES for j in jobkorea(q)]
+    other = [j for q in OTHER_QUERIES for j in jobkorea(q, max_pages=8)]
+    if JK_ERRORS or not pos or not other:
+        print(f"잡코리아를 끝까지 받지 못해 저장하지 않음 (실패 {len(JK_ERRORS)}번)", file=sys.stderr)
+        sys.exit(2)
+    pos, other = select(pos, other, set())
+    out = OUT.with_name("jk_local.json")
+    out.write_text(json.dumps({"updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "pos": pos, "other": other},
+                              ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"저장: {out.name}  포스 {len(pos)}건 · 기타 {len(other)}건")
+
+
+def select(pos_raw, other_raw, high):
+    """지역·경력·직무 조건으로 거르고 갈래를 붙임."""
     pos = [j for j in pos_raw if in_region(j) and experienced_ok(j) and POS_RE.search(blob(j))
            and not POS_EXCLUDE.search(j["title"]) and not is_sales(j)]
     pos = finalize(pos, high)
@@ -365,7 +383,19 @@ def build(pos_raw, other_raw, high, merge=False):
         j["cat"] = cat
         j["it"] = bool(IT_RE.search(blob(j)))
         other.append(j)
-    other = finalize(other, high)
+    return pos, finalize(other, high)
+
+
+def build(pos_raw, other_raw, high, merge=False):
+    pos, other = select(pos_raw, other_raw, high)
+    pos_ids = {j["id"] for j in pos}
+    now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    # 잡코리아를 마지막으로 전부 받은 시각 (페이지가 보조 수집 jk_local.json 과 비교해 최신 쪽을 씀)
+    jk_updated = now
+    if merge or "잡코리아" in DOWN:
+        prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+        jk_updated = prev.get("jk_updated") or ("" if "잡코리아" in prev.get("down", []) or prev.get("mode") == "quick"
+                                                else prev.get("updated", ""))
 
     if DOWN and not merge and OUT.exists():  # 응답 없던 사이트는 이전 목록의 공고를 그대로 둠
         old = json.loads(OUT.read_text(encoding="utf-8"))
@@ -382,7 +412,8 @@ def build(pos_raw, other_raw, high, merge=False):
             new += [j for j in old.get(key, []) if j["id"] not in ids and not (key == "other" and j["id"] in pos_ids)]
             new.sort(key=lambda x: x.get("posted", ""), reverse=True)
     data = {
-        "updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
+        "updated": now,
+        "jk_updated": jk_updated,
         "mode": "quick" if merge else "full",
         "down": sorted(DOWN),
         "regions": REGIONS,
