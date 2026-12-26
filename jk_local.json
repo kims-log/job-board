@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-26 13:03",
+"updated": "2026-12-26 20:51",
 "pos": [
 {
 "src": "잡코리아",
@@ -875,27 +875,6 @@
 },
 {
 "src": "잡코리아",
-"id": "jk50559488",
-"title": "[다이퀘스트] 공공 IT·SI 유지보수 영업",
-"company": "㈜다이퀘스트",
-"loc": "서울 구로구",
-"career": "경력무관",
-"edu": "",
-"type": "",
-"sector": "솔루션·SI·CRM·ERP, IT·기술영업",
-"keywords": "솔루션영업, 유지보수 영업, 시스템영업",
-"posted": "2026-12-17",
-"deadline": "~ 01/14",
-"salary": "",
-"salMin": null,
-"salMax": null,
-"url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50559488",
-"cat": "기술지원",
-"it": true,
-"high": false
-},
-{
-"src": "잡코리아",
 "id": "jk50560170",
 "title": "IT 전산 총무 담당자 채용",
 "company": "㈜엘오티머트리얼즈",
@@ -911,6 +890,27 @@
 "salMin": null,
 "salMax": null,
 "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50560170",
+"cat": "기술지원",
+"it": true,
+"high": false
+},
+{
+"src": "잡코리아",
+"id": "jk50559488",
+"title": "[다이퀘스트] 공공 IT·SI 유지보수 영업",
+"company": "㈜다이퀘스트",
+"loc": "서울 구로구",
+"career": "경력무관",
+"edu": "",
+"type": "",
+"sector": "솔루션·SI·CRM·ERP, IT·기술영업",
+"keywords": "솔루션영업, 유지보수 영업, 시스템영업",
+"posted": "2026-12-17",
+"deadline": "~ 01/14",
+"salary": "",
+"salMin": null,
+"salMax": null,
+"url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50559488",
 "cat": "기술지원",
 "it": true,
 "high": false
