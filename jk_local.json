@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-26 07:56",
+"updated": "2026-12-26 13:03",
 "pos": [
 {
 "src": "잡코리아",
@@ -875,27 +875,6 @@
 },
 {
 "src": "잡코리아",
-"id": "jk50560170",
-"title": "IT 전산 총무 담당자 채용",
-"company": "㈜엘오티머트리얼즈",
-"loc": "경기 오산시",
-"career": "경력",
-"edu": "",
-"type": "",
-"sector": "반도체·디스플레이·광학, 총무, 보안엔지니어",
-"keywords": "자산관리, 네트워크관리",
-"posted": "2026-12-17",
-"deadline": "~ 01/17",
-"salary": "",
-"salMin": null,
-"salMax": null,
-"url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50560170",
-"cat": "기술지원",
-"it": true,
-"high": false
-},
-{
-"src": "잡코리아",
 "id": "jk50559488",
 "title": "[다이퀘스트] 공공 IT·SI 유지보수 영업",
 "company": "㈜다이퀘스트",
@@ -911,6 +890,27 @@
 "salMin": null,
 "salMax": null,
 "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50559488",
+"cat": "기술지원",
+"it": true,
+"high": false
+},
+{
+"src": "잡코리아",
+"id": "jk50560170",
+"title": "IT 전산 총무 담당자 채용",
+"company": "㈜엘오티머트리얼즈",
+"loc": "경기 오산시",
+"career": "경력",
+"edu": "",
+"type": "",
+"sector": "반도체·디스플레이·광학, 총무, 보안엔지니어",
+"keywords": "자산관리, 네트워크관리",
+"posted": "2026-12-17",
+"deadline": "~ 01/17",
+"salary": "",
+"salMin": null,
+"salMax": null,
+"url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50560170",
 "cat": "기술지원",
 "it": true,
 "high": false
